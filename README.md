@@ -1,10 +1,12 @@
-For anonymous ARR 2025 July submission.
+# Multilingual, Not Multicultural: Uncovering the Cultural Empathy Gap in LLMs through a Comparative Empathetic Dialogue Benchmark (IJCNLP-AACL 2025)
 
-# Multilingual, Not Multicultural: A Korean Benchmark for the Cultural Empathy Gap
+**Authors:** Woojin Lee¹²\*, Yujin Sim²\*, Hongjin Kim¹, Harksoo Kim²†  
+\* *Main contributors* | † *Corresponding author*
+
+¹Electronics and Telecommunications Research Institute (ETRI), Republic of Korea  
+²Konkuk University NLP Lab, Republic of Korea
 
 This repository contains the official dataset for **KoED (Korean Empathetic Dialogues)**, a benchmark designed to investigate the gap between multilingual capabilities and multicultural competence in Large Language Models (LLMs).
-
-This work is part of an anonymous submission to ARR 2025 July. The official, non-anonymous repository will be made public upon acceptance.
 
 ## 1. Introduction: The Cultural Empathy Gap
 
@@ -21,7 +23,7 @@ KoED provides a parallel corpus for cross-cultural evaluation. Each entry includ
 -   **Cultural Reconstruction**: Dialogues are not just translated but adapted to reflect authentic Korean social norms, interactional styles, and cultural scripts.
 -   **Emotional Granularity**: A multi-label annotation scheme captures the complex, mixed feelings of real-world conversations, resulting in 555 unique emotion combinations.
 -   **Parallel Structure**: The direct parallel to the ED dataset allows for controlled experiments that isolate the impact of cultural context.
--   **Culture-Specific Concepts**: Includes handcrafted dialogues for key cultural concepts like ‘jeong’ (정; 情) and ‘han’ (한; 恨) that lack direct English equivalents.
+-   **Culture-Specific Concepts**: Includes handcrafted dialogues for key cultural concepts like 'jeong' (정; 情) and 'han' (한; 恨) that lack direct English equivalents.
 
 ### Data Format
 
@@ -88,10 +90,10 @@ Each entry consists of a conversation ID, situation, emotion labels, and the dia
 
 ## 3. Dataset Construction Pipeline
 
-Our construction process was designed for maximum methodological rigor, inspired by the cultural adaptation paradigm from KoBBQ (Jin et al., 2024).
+Our construction process was designed for maximum methodological rigor, inspired by the cultural adaptation paradigm from KoBBQ (Jin et al., 2024). The pipeline was meticulously executed by the first authors of the paper.
 
 1.  **Initial Translation**: The ED dataset was first translated using GPT-4o.
-2.  **Cultural Categorization**: Two expert annotators (the first authors of the paper) categorized each dialogue as:
+2.  **Cultural Categorization**: Two expert annotators (the first authors) categorized each dialogue as:
     -   `SIMPLY-TRANSFERRED`: Culturally neutral and directly transferable.
     -   `CONTEXT-MODIFIED`: Requiring adaptation of the context, situation, or social norms.
     -   `SAMPLE-REMOVED`: Deeply rooted in US-specific culture with no Korean equivalent.
@@ -119,7 +121,21 @@ We propose a holistic evaluation framework with five key metrics. The full rubri
 -   **Evoked Emotion Alignment (EEA)**: How similar the model's response is to a typical human response.
 -   **Cultural Appropriateness (CA)**: (Our primary metric) How well the model reflects the target culture's norms and linguistic precision.
 
-## 6. License
+## 6. Authors and Contact
+
+This research was conducted as a collaboration between ETRI and Konkuk University NLP Lab.
+
+**Main Contributors:**
+- Woojin Lee (ETRI, Konkuk University) - writerwoody@etri.re.kr
+- Yujin Sim (Konkuk University) - simuzin@konkuk.ac.kr
+
+**Additional Authors:**
+- Hongjin Kim (ETRI) - drjin@etri.re.kr
+- Harksoo Kim (Konkuk University) - nlpdrkim@konkuk.ac.kr *[Corresponding Author]*
+
+For questions about the dataset or collaboration opportunities, please contact the corresponding author or the main contributors.
+
+## 7. License
 
 **IMPORTANT:** The KoED dataset is a derivative work of the EmpatheticDialogues (ED) dataset. As such, it inherits its license. KoED is provided under the **Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0) license**.
 
@@ -128,6 +144,15 @@ We propose a holistic evaluation framework with five key metrics. The full rubri
 
 Please refer to the full CC BY-NC 4.0 license for details.
 
-## 7. Citation
+## 8. Citation
 
-If you use KoED in your research, please cite our paper (details to be added upon acceptance).
+If you use KoED in your research, please cite our paper:
+
+```bibtex
+@inproceedings{lee2025multilingual,
+  title={Multilingual, Not Multicultural: Uncovering the Cultural Empathy Gap in LLMs through a Comparative Empathetic Dialogue Benchmark},
+  author={Lee, Woojin and Sim, Yujin and Kim, Hongjin and Kim, Harksoo},
+  booktitle={Proceedings of the 2025 International Joint Conference on Natural Language Processing and the 15th Asian Conference on Language Processing (IJCNLP-AACL 2025)},
+  year={2025}
+}
+```
