@@ -142,6 +142,8 @@ For questions about the dataset or collaboration opportunities, please contact t
 -   You are free to share and adapt the material for **non-commercial** purposes.
 -   You must give appropriate credit (e.g., cite our paper).
 
+This dataset was created by the Natural Language Processing Laboratory at Konkuk University, and all rights belong to it.
+
 Please refer to the full CC BY-NC 4.0 license for details.
 
 ## 8. Citation
@@ -152,7 +154,7 @@ If you use KoED in your research, please cite our paper:
 @inproceedings{lee2025multilingual,
   title={Multilingual, Not Multicultural: Uncovering the Cultural Empathy Gap in LLMs through a Comparative Empathetic Dialogue Benchmark},
   author={Lee, Woojin and Sim, Yujin and Kim, Hongjin and Kim, Harksoo},
-  booktitle={Proceedings of the 2025 International Joint Conference on Natural Language Processing and the 15th Asian Conference on Language Processing (IJCNLP-AACL 2025)},
+  booktitle={Proceedings of the 14th International Joint Conference on Natural Language Processing and the 4th Conference of the Asia-Pacific Chapter of the Association for Computational Linguistics (IJCNLP-AACL 2025)},
   year={2025}
 }
 ```
