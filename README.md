@@ -1,6 +1,6 @@
 # Multilingual, Not Multicultural: Uncovering the Cultural Empathy Gap in LLMs through a Comparative Empathetic Dialogue Benchmark (IJCNLP-AACL 2025)
 
-official repo: [https://github.com/KUNLP/KoED](https://github.com/KUNLP/KoED)
+[Official Repository of KUNLP Lab.](https://github.com/KUNLP/KoED)
 
 **Authors:** Woojin Lee¹²\*, Yujin Sim²\*, Hongjin Kim¹, Harksoo Kim²†  
 \* *Main contributors* | † *Corresponding author*
