@@ -1,4 +1,4 @@
-# Multilingual, Not Multicultural: Uncovering the Cultural Empathy Gap in LLMs through a Comparative Empathetic Dialogue Benchmark (IJCNLP-AACL 2025)
+# Multilingual, Not Multicultural: Uncovering the Cultural Empathy Gap in LLMs through a Comparative Empathetic Dialogue Benchmark (IJCNLP-AACL 2025 Main)
 
 [Official Repository of KUNLP Lab.](https://github.com/KUNLP/KoED)
 
