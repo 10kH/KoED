@@ -23,7 +23,7 @@ KoED provides a parallel corpus for cross-cultural evaluation. Each entry includ
 ### Key Features
 
 -   **Cultural Reconstruction**: Dialogues are not just translated but adapted to reflect authentic Korean social norms, interactional styles, and cultural scripts.
--   **Emotional Granularity**: A multi-label annotation scheme captures the complex, mixed feelings of real-world conversations, resulting in 555 unique emotion combinations.
+-   **Emotional Granularity**: A multi-label annotation scheme captures the complex, mixed feelings of real-world conversations, resulting in 555 unique emotion combinations as reported in the paper (see [Dataset Statistics](#dataset-statistics) for the counts in the released file).
 -   **Parallel Structure**: The direct parallel to the ED dataset allows for controlled experiments that isolate the impact of cultural context.
 -   **Culture-Specific Concepts**: Includes handcrafted dialogues for key cultural concepts like 'jeong' (정; 情) and 'han' (한; 恨) that lack direct English equivalents.
 
@@ -81,14 +81,24 @@ Each entry consists of a conversation ID, situation, emotion labels, and the dia
 }
 ```
 
+#### Field notes (v1.1)
+
+- `emotion` is always a list. ED-derived dialogues carry two labels (primary and supplementary); the 80 handcrafted dialogues carry a single label, `["jeong"]` or `["han"]`.
+- Each turn has `utter_idx` (1..n), `ko_utter`, `utter` and `user_id`.
+- `utter` is the original English ED utterance. Turns that were added during the Korean reconstruction have no English counterpart, so their `utter` is `""`; the Korean dialogue can therefore be longer than the English one.
+- `user_id` is the ED speaker id. It is `null` in handcrafted dialogues that have no speaker ids.
+- Handcrafted dialogues use `conv_id` values of the form `hit:100000_conv:<n>`.
+
 ### Dataset Statistics
 
-| Statistic                   | Value |
-| --------------------------- | ----- |
-| Total Dialogues             | 1,360 |
-| Emotion Categories          | 34    |
-| Dialogues per Category      | 40    |
-| Unique Emotion Combinations | 555   |
+| Statistic                   | Paper | Released file (v1.1) |
+| --------------------------- | ----- | -------------------- |
+| Total Dialogues             | 1,360 | 1,358 (two one-turn fragments merged back into their dialogue; see [CHANGELOG](CHANGELOG.md)) |
+| Emotion Categories          | 34    | 34 |
+| Dialogues per Category      | 40    | 40 for 25 of the 32 ED categories, 38–42 for the rest (by original ED label); 40 each for jeong and han |
+| Unique Emotion Combinations | 555   | 394 distinct (primary, supplementary) label pairs |
+
+The paper's figure of 555 unique combinations could not be reproduced from the released file under any of the counts we tried (stored label pairs: 394; unordered pairs: 283; original ED label combined with the annotated labels: 467–487).
 
 ## 3. Dataset Construction Pipeline
 
