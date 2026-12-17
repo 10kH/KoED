@@ -128,6 +128,14 @@ All commands talk to an **OpenAI-compatible chat endpoint**, so any model can be
 | OpenRouter | `--model anthropic/claude-3.5-sonnet --base-url https://openrouter.ai/api/v1 --api-key-env OPENROUTER_API_KEY` |
 | Local vLLM | `--model <served-model-name> --base-url http://localhost:8000/v1` (start with `vllm serve <hf-model>`) |
 
+**Reasoning models** (OpenAI o-series and GPT-5, Qwen3 thinking, DeepSeek-R1, ...) work without extra flags.
+The client detects them on the first call, either because the endpoint rejects `max_tokens`/`temperature`
+(it then sends `max_completion_tokens` without temperature) or because hidden reasoning used up the token
+limit and the answer came back empty. It then allows `--reasoning-budget` extra tokens (default 4,096) on
+top of the output limit, doubling up to 8x when a model still runs out. Two consequences: the visible
+answer can exceed 256 tokens, and the paper's temperatures (1 for generation, 0 for the judge) are not
+applied when an endpoint does not accept them.
+
 Dataset flags shared by `recognize` and `generate`:
 
 - `--lang ko|en`: KoED, or the parallel English ED conversations.

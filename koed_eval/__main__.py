@@ -48,7 +48,7 @@ def _emotion_menu(args) -> str:
 
 
 def _model(args) -> ChatModel:
-    return ChatModel(args.model, args.base_url, args.api_key_env)
+    return ChatModel(args.model, args.base_url, args.api_key_env, reasoning_budget=args.reasoning_budget)
 
 
 def cmd_recognize(args) -> None:
@@ -137,6 +137,8 @@ def _common(p: argparse.ArgumentParser, temperature: float, max_tokens: int) -> 
     p.add_argument("--workers", type=int, default=8)
     p.add_argument("--temperature", type=float, default=temperature)
     p.add_argument("--max-tokens", type=int, default=max_tokens)
+    p.add_argument("--reasoning-budget", type=int, default=4096,
+                   help="extra tokens allowed for hidden reasoning once a reasoning model is detected")
 
 
 def _dataset(p: argparse.ArgumentParser) -> None:
