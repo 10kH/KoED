@@ -1,6 +1,6 @@
 # Multilingual, Not Multicultural: Uncovering the Cultural Empathy Gap in LLMs through a Comparative Empathetic Dialogue Benchmark (IJCNLP-AACL 2025 Main)
 
-[Official Repository of KUNLP Lab.](https://github.com/KUNLP/KoED)
+[Paper (ACL Anthology)](https://aclanthology.org/2025.ijcnlp-long.44/) · [Official Repository of KUNLP Lab.](https://github.com/KUNLP/KoED)
 
 **Authors:** Woojin Lee¹²\*, Yujin Sim²\*, Hongjin Kim¹, Harksoo Kim²†  
 \* *Main contributors* | † *Corresponding author*
@@ -146,17 +146,26 @@ For questions about the dataset or collaboration opportunities, please contact t
 
 This dataset was created by the Natural Language Processing Laboratory at Konkuk University, and all rights belong to it.
 
-Please refer to the full CC BY-NC 4.0 license for details.
+The full license text is in [`LICENSE`](LICENSE).
 
 ## 8. Citation
 
 If you use KoED in your research, please cite our paper:
 
 ```bibtex
-@inproceedings{lee2025multilingual,
-  title={Multilingual, Not Multicultural: Uncovering the Cultural Empathy Gap in LLMs through a Comparative Empathetic Dialogue Benchmark},
-  author={Lee, Woojin and Sim, Yujin and Kim, Hongjin and Kim, Harksoo},
-  booktitle={Proceedings of the 14th International Joint Conference on Natural Language Processing and the 4th Conference of the Asia-Pacific Chapter of the Association for Computational Linguistics (IJCNLP-AACL 2025)},
-  year={2025}
+@inproceedings{lee-etal-2025-multilingual,
+    title = "Multilingual, Not Multicultural: Uncovering the Cultural Empathy Gap in {LLM}s through a Comparative Empathetic Dialogue Benchmark",
+    author = "Lee, Woojin  and
+      Sim, Yujin  and
+      Kim, Hongjin  and
+      Kim, Harksoo",
+    booktitle = "Proceedings of the 14th International Joint Conference on Natural Language Processing and the 4th Conference of the {A}sia-Pacific Chapter of the {A}ssociation for {C}omputational {L}inguistics",
+    month = dec,
+    year = "2025",
+    address = "Mumbai, India",
+    publisher = "The Asian Federation of Natural Language Processing and The Association for Computational Linguistics",
+    url = "https://aclanthology.org/2025.ijcnlp-long.44/",
+    doi = "10.18653/v1/2025.ijcnlp-long.44",
+    pages = "791--809"
 }
 ```
