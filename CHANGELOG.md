@@ -8,6 +8,10 @@ Data integrity fixes to `data/KoED.json`. No dialogue content was rewritten exce
 
 - `emotion` is now always a list. The 80 handcrafted dialogues stored it as a string (`"jeong"`, `"han"`), which split into single characters when the field was iterated like the other 1,278 entries.
 - Every turn now has the same four keys: 644 turns were missing `utter` (now `""`) and 264 turns of handcrafted dialogues were missing `user_id` (now `null`).
+- The ED `_comma_` placeholder is decoded to `,` in `utter` (1,841 turns) and `situation`.
+- `user_id` is an integer everywhere (2,748 turns stored it as a float, e.g. `27.0`).
+- Ten dialogues listed the same label twice (e.g. `["furious", "furious"]`); they now carry it once.
+- Leading and trailing whitespace trimmed in `ko_utter`, `situation` and `ko_situation`.
 
 ### Structure
 

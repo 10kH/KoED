@@ -45,37 +45,37 @@ Each entry consists of a conversation ID, situation, emotion labels, and the dia
       "utter_idx": 1,
       "ko_utter": "오늘 내 생일이야! 서른넷 됐어!",
       "utter": "Today is my birthday! I am 34!",
-      "user_id": 27.0
+      "user_id": 27
     },
     {
       "utter_idx": 2,
       "ko_utter": "생일 축하해!!!! 오늘 뭐 할 거야?",
       "utter": "Happy Birthday!!!! What are you going to do for it?",
-      "user_id": 11.0
+      "user_id": 11
     },
     {
       "utter_idx": 3,
       "ko_utter": "평일이라 오늘은 조용히 보내고, 주말에 친구들이랑 술자리 가질까 해. 지금은 카톡 축하 메시지만 기다리는 중.",
       "utter": "Nothing today since its Thursday, hopefully I can bar hop this weekend. Waiting for gifts today.",
-      "user_id": 27.0
+      "user_id": 27
     },
     {
       "utter_idx": 4,
       "ko_utter": "아, 그렇구나. 생일을 2번 즐길 수 있네! 그럼 지금 카톡 알림음 들릴 때마다 설레겠다.ㅎㅎ 그나저나 아침에 미역국은 먹었어?",
       "utter": "I hope you get lots and lots!",
-      "user_id": 11.0
+      "user_id": 11
     },
     {
       "utter_idx": 5,
       "ko_utter": "아직인데, 오늘 이따 회사 구내식당에서 마침 미역국이 나오더라고.",
       "utter": "me too. I love goodies.",
-      "user_id": 27.0
+      "user_id": 27
     },
     {
       "utter_idx": 6,
       "ko_utter": "회사에서 챙겨주는 것 같네! 기분 좋겠다. 다시 한 번 축하하고 생일 잘 보내~",
       "utter": "That's great! Looks like your company is taking care of you. Happy birthday again!",
-      "user_id": 11.0
+      "user_id": 11
     }
   ]
 }
@@ -83,10 +83,11 @@ Each entry consists of a conversation ID, situation, emotion labels, and the dia
 
 #### Field notes (v1.1)
 
-- `emotion` is always a list. ED-derived dialogues carry two labels (primary and supplementary); the 80 handcrafted dialogues carry a single label, `["jeong"]` or `["han"]`.
+- `emotion` is always a list. ED-derived dialogues carry a primary and, in most cases, a supplementary label (1,268 of 1,278); the 80 handcrafted dialogues carry a single label, `["jeong"]` or `["han"]`.
 - Each turn has `utter_idx` (1..n), `ko_utter`, `utter` and `user_id`.
 - `utter` is the original English ED utterance. Turns that were added during the Korean reconstruction have no English counterpart, so their `utter` is `""`; the Korean dialogue can therefore be longer than the English one.
-- `user_id` is the ED speaker id. It is `null` in handcrafted dialogues that have no speaker ids.
+- `utter` and `situation` use plain commas; the `_comma_` placeholder of the ED CSV files is decoded.
+- `user_id` is the ED speaker id (integer). It is `null` in handcrafted dialogues that have no speaker ids.
 - Handcrafted dialogues use `conv_id` values of the form `hit:100000_conv:<n>`.
 
 ### Dataset Statistics
@@ -95,10 +96,12 @@ Each entry consists of a conversation ID, situation, emotion labels, and the dia
 | --------------------------- | ----- | -------------------- |
 | Total Dialogues             | 1,360 | 1,358 (two one-turn fragments merged back into their dialogue; see [CHANGELOG](CHANGELOG.md)) |
 | Emotion Categories          | 34    | 34 |
-| Dialogues per Category      | 40    | 40 for 25 of the 32 ED categories, 38–42 for the rest (by original ED label); 40 each for jeong and han |
-| Unique Emotion Combinations | 555   | 394 distinct (primary, supplementary) label pairs |
+| Dialogues per Category      | 40    | about 40 on average (38–42 by original ED label; exactly 40 for 26 of the 32 ED categories and for jeong and han) |
+| Unique Emotion Combinations | 555   | 394 distinct (primary, supplementary) label combinations in the ED-derived part |
 
-The paper's figure of 555 unique combinations could not be reproduced from the released file under any of the counts we tried (stored label pairs: 394; unordered pairs: 283; original ED label combined with the annotated labels: 467–487).
+The paper's figure of 555 unique combinations could not be reproduced from the released file under any of the counts we tried (stored label combinations: 394; unordered: 283; original ED label combined with the annotated labels: 467–487).
+
+The file as used in the paper is available at tag [`v1.0`](https://github.com/10kH/KoED/tree/v1.0). `v1.1` and later fix structural and speaker errors found after publication (see [CHANGELOG](CHANGELOG.md)) and are recommended for new work; results on `v1.1` may differ slightly from the paper.
 
 ## 3. Dataset Construction Pipeline
 
